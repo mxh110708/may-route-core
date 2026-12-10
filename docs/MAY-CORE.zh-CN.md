@@ -4,7 +4,7 @@
 
 ## 配套结构
 
-桌面仓库、其 Dashboard 子模块和本核心仓库分别记录提交。当前配套的桌面 `version.json` 固定上游 1.14.4、Go 1.26.10，`custom-version.json` 记录 May 修订 1，组合为 1.14.4-may.1。更换上游基础版本时 May 修订从 1 开始；核心 `go.mod` 的最低版本声明不替代桌面构建工具链。来源与适配见[稳定版同步记录](MAY-UPSTREAM-1.14.4.zh-CN.md)。
+桌面仓库、其 Dashboard 子模块和本核心仓库分别记录提交。当前配套的桌面 `version.json` 固定上游 1.14.8、Go 1.26.11，`custom-version.json` 记录 May 修订 1，组合为 1.14.8-may.1。更换上游基础版本时 May 修订从 1 开始；核心 `go.mod` 的最低版本声明不替代桌面构建工具链。来源与适配见[稳定版同步记录](MAY-UPSTREAM-1.14.8.zh-CN.md)。
 
 开发布局将本仓库与 `sing-box-for-desktop-custom` 放在同级。桌面构建脚本负责服务程序、应用工作进程和安装资产的具体组合，先阅读[桌面开发教程](https://github.com/mxh110708/may-route-desktop/blob/custom-main/docs/DEVELOPMENT.zh-CN.md)。
 

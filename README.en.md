@@ -6,7 +6,7 @@ The paired sing-box core source for [May Route](https://github.com/mxh110708/may
 
 May extends native VLESS + TLS/Reality + XHTTP outbounds with four modes, valid HTTP-version combinations, independent download identities and advanced fields. See the [May XHTTP guide](docs/MAY-XHTTP.zh-CN.md) for configuration, pooling policy and isolated acceptance limits. Installed builds and public CDN compatibility are not established by a source update.
 
-Use the exact core revision and toolchain selected by the desktop build record. Current source on `custom-main` integrates sing-box 1.14.4 for desktop 1.14.4-may.1 with Go 1.26.10. See the [synchronization record](docs/MAY-UPSTREAM-1.14.4.zh-CN.md). End users download the complete desktop installer; this repository has no separate May desktop product release.
+Use the exact core revision and toolchain selected by the desktop build record. Current source on `custom-main` integrates sing-box 1.14.8 for desktop 1.14.8-may.1 with Go 1.26.11. See the [synchronization record](docs/MAY-UPSTREAM-1.14.8.zh-CN.md). End users download the complete desktop installer; this repository has no separate May desktop product release.
 
 Retained Go module/protocol identifiers are technical compatibility and attribution, not unfinished branding. The upstream-derived `docs/` tree is a core syntax reference, not proof that every protocol, platform or optional feature has a supported May desktop workflow. Server deployment belongs to [May VPS Deploy](https://github.com/mxh110708/may-vps-deploy).
 
