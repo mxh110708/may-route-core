@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"crypto/x509"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -12,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 
 	"github.com/sagernet/sing-box/daemon"
@@ -45,10 +47,28 @@ func validate(raw []byte) map[string]any {
 func main() {
 	file := flag.String("config", "", "synthetic core JSON")
 	directory := flag.String("directory", "", "isolated work directory")
+	fixtureCA := flag.String("fixture-ca", "", "CA trusted only inside this disposable helper")
 	flag.Parse()
 	raw, err := os.ReadFile(*file)
 	must(err)
 	input := validate(raw)
+	if *fixtureCA != "" {
+		// URL-test requests can use a background context without the profile's
+		// certificate store. Emulate a trusted HTTPS origin within this process;
+		// never add the temporary CA to the machine or user's certificate stores.
+		pem, err := os.ReadFile(*fixtureCA)
+		must(err)
+		roots := x509.NewCertPool()
+		if !roots.AppendCertsFromPEM(pem) {
+			panic("invalid synthetic CA")
+		}
+		debug := strings.TrimRight(os.Getenv("GODEBUG"), ",")
+		if debug != "" {
+			debug += ","
+		}
+		must(os.Setenv("GODEBUG", debug+"x509usefallbackroots=1"))
+		x509.SetFallbackRoots(roots)
+	}
 	if *directory == "" {
 		panic("an explicit disposable work directory is required")
 	}
