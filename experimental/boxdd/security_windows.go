@@ -93,7 +93,7 @@ func installedApplicationPath(daemonPath string) (string, string, error) {
 	if !strings.EqualFold(filepath.Base(daemonPath), daemonExecutableName) ||
 		!strings.EqualFold(filepath.Base(daemonDirectory), "daemon") ||
 		!strings.EqualFold(filepath.Base(resourcesDirectory), "resources") {
-		return "", "", E.New("daemon executable is outside the installed sing-box layout")
+		return "", "", E.New("daemon executable is outside the installed May Route layout")
 	}
 	return installationDirectory, filepath.Join(installationDirectory, applicationExecutableName), nil
 }
@@ -314,7 +314,7 @@ func validateFixedNTFSVolume(path string) (string, error) {
 		return "", err
 	}
 	if windows.GetDriveType(volumePathPointer) != windows.DRIVE_FIXED {
-		return "", E.New("sing-box must be installed on a fixed local drive")
+		return "", E.New("May Route must be installed on a fixed local drive")
 	}
 	fileSystemNameBuffer := make([]uint16, 32)
 	err = windows.GetVolumeInformation(
@@ -331,7 +331,7 @@ func validateFixedNTFSVolume(path string) (string, error) {
 		return "", E.Cause(err, "query installation file system")
 	}
 	if !strings.EqualFold(windows.UTF16ToString(fileSystemNameBuffer), "NTFS") {
-		return "", E.New("sing-box must be installed on NTFS")
+		return "", E.New("May Route must be installed on NTFS")
 	}
 	return filepath.Clean(volumePath), nil
 }

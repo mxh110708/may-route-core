@@ -26,7 +26,7 @@ var commandVersion = &cobra.Command{
 	Short: "Print the daemon version",
 	Args:  cobra.NoArgs,
 	Run: func(command *cobra.Command, args []string) {
-		fmt.Println("sing-box-daemon version", C.Version)
+		fmt.Println(serviceName+" version", C.Version)
 		fmt.Println("core api version", daemon.APIVersion)
 	},
 }

@@ -21,8 +21,8 @@ const (
 	policyKitService               = "org.freedesktop.PolicyKit1"
 	policyKitAuthorityPath         = dbus.ObjectPath("/org/freedesktop/PolicyKit1/Authority")
 	policyKitAuthorityInterface    = "org.freedesktop.PolicyKit1.Authority"
-	policyKitTakeOverAction        = "io.nekohasekai.sfl.take-over-service"
-	policyKitSetInsecureModeAction = "io.nekohasekai.sfl.set-insecure-mode"
+	policyKitTakeOverAction        = "io.may.route.take-over-service"
+	policyKitSetInsecureModeAction = "io.may.route.set-insecure-mode"
 	policyKitAllowUserInteraction  = uint32(1)
 )
 
@@ -74,7 +74,7 @@ func checkPolicyKitAuthorization(ctx context.Context, identity peerIdentity, act
 	if err != nil {
 		return E.Cause(err, "create PolicyKit cancellation ID")
 	}
-	cancellationID := "sing-box-" + hex.EncodeToString(cancellationContent)
+	cancellationID := "may-route-" + hex.EncodeToString(cancellationContent)
 	connection, err := dbus.ConnectSystemBus()
 	if err != nil {
 		return E.Cause(err, "connect to system bus")

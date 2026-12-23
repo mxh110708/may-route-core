@@ -47,7 +47,7 @@ func build() error {
 	operatingSystem := targetParts[0]
 	architecture := targetParts[1]
 	if outputPath == "" {
-		outputPath = "sing-box-daemon"
+		outputPath = "may-route-daemon"
 		if operatingSystem == "windows" {
 			outputPath += ".exe"
 		}
@@ -97,7 +97,7 @@ func build() error {
 	command.Stderr = os.Stderr
 	err = command.Run()
 	if err != nil {
-		return E.Cause(err, "build sing-box daemon")
+		return E.Cause(err, "build May Route daemon")
 	}
 	if operatingSystem == "windows" {
 		err = stageWinDivertDriver(architecture, filepath.Dir(absoluteOutputPath))

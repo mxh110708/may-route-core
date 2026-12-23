@@ -127,7 +127,7 @@ func prepareWorkerParent(parentProcessID uint32) (workerParent, error) {
 		return nil, err
 	}
 	if !strings.EqualFold(parentFinalPath, expectedApplicationFinalPath) {
-		return nil, E.New("worker parent is not the installed sing-box application")
+		return nil, E.New("worker parent is not the installed May Route application")
 	}
 	sameApplication, err := sameWindowsFile(parentImage, expectedApplication)
 	if err != nil {
