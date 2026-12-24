@@ -8,6 +8,11 @@
 
 开发布局将本仓库与 `sing-box-for-desktop-custom` 放在同级。桌面构建脚本负责服务程序、应用工作进程和安装资产的具体组合，先阅读[桌面开发教程](https://github.com/mxh110708/may-route-desktop/blob/custom-main/docs/DEVELOPMENT.zh-CN.md)。
 
+## 服务身份与消费方
+
+- 桌面发布时检查 `experimental/boxdd`、Windows 服务 `may-route-daemon`、安装路径、版本输出与签名校验。单独检查 CLI 只能覆盖相应的命令行路径。
+- [Desktop 来源锁](https://github.com/mxh110708/may-route-desktop/blob/custom-main/core-source.json)与 [Manager 校验核心](https://github.com/mxh110708/may-vps-manager/blob/main/config/versions.json)独立更新。复现旧版本时，改查各自的发行标签。不要因为桌面守护进程更名就强制替换另一项目的 CLI。
+
 ## 修改与验证
 
 原生 XHTTP 扩展见[支持范围及验收](MAY-XHTTP.zh-CN.md)。它属于 May 客户端扩展，不能把官方 sing-box 或未包含此扩展的旧 May 发行版当作已具备同样能力。
@@ -19,7 +24,7 @@ go test ./...
 
 完整协议测试可能需要特定平台、权限或网络夹具；记录跳过原因，不能把编译通过当作所有协议实际连通。Windows 服务、IPC、安装身份或更新校验变化还需配套 desktop 的隔离生命周期验证。
 
-仅查看配置语法可用上游文档；修改运行配置仍须由固定核心解析并做真实业务验证。核心支持一个协议不代表 Deploy 已实现它的证书、用户、更新和恢复闭环。
+仅查看配置语法可用上游文档；修改运行配置仍须由固定核心解析并做真实业务验证。核心支持一个协议不代表 Manager 已实现它的证书、用户、更新和恢复闭环。
 
 ## 上游与发行
 

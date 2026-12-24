@@ -1,8 +1,8 @@
 # May 原生 XHTTP 客户端
 
-本文起于 2026-10-29 第二十轮开发记录，扩展已随 1.14.2-may.27 发行。需要包含此扩展的 May Core 与配套 Route；官方 sing-box 和缺少该扩展的旧 May 安装不会因为加入配置字段而获得支持。2026-11-25 的 [1.14.4 源码同步](MAY-UPSTREAM-1.14.4.zh-CN.md)配套为 1.14.4-may.1；源码或发行更新不自动改变本机安装。
+当前参考 [May Core 1.14.8-may.2](../README.md) 和 [sing-box 1.14.8 同步记录](MAY-UPSTREAM-1.14.8.zh-CN.md)，构建使用 Go 1.26.11。加载前先确认实际核心包含 May 的 XHTTP 扩展。Manager 校验核心和 Route 运行核心按各自清单核实。
 
-本扩展使用原有 VLESS／XUDP、拨号器、TLS／Reality 和 HTTP 库，提供 VLESS XHTTP **出站**；服务器继续使用 Xray，不引入第二常驻核心。固定协议参照 Xray **26.3.27**，线格式辅助代码适配自 Mihomo **1.19.32**；原始验收工具链为 Go **1.26.8**，1.14.4 源码同步使用 **1.26.10**。归属及许可证见 [wire helpers](../common/xhttpwire/THIRD-PARTY.md)。
+本扩展使用原有 VLESS／XUDP、拨号器、TLS／Reality 和 HTTP 库，提供 VLESS XHTTP **出站**；服务器继续使用 Xray，不引入第二常驻核心。固定协议参照 Xray **26.3.27**，线格式辅助代码适配自 Mihomo **1.19.32**；早期验收使用 Go **1.26.8**，[1.14.4 同步](MAY-UPSTREAM-1.14.4.zh-CN.md)使用 **1.26.10**，下文历史测量保留原环境。归属及许可证见 [wire helpers](../common/xhttpwire/THIRD-PARTY.md)。
 
 ## 模式、HTTP 和身份
 
@@ -117,7 +117,7 @@ Reality 使用相同出站和传输结构，将 `tls` 改为：
 
 两侧须经服务端或反向代理汇入同一个会话系统。独立 Host／路径／元数据并不让两个互不关联的 Xray 入站自动共享会话。两侧分别校验身份，下载侧认证失败不能沿用上传侧身份或回退；不允许递归嵌套下载设置。
 
-原生 May 配置使用上述结构；标准 Xray 分享 URI 的下载信息位于 `extra.downloadSettings`。Deploy 负责两者转换，不能把 Xray streamSettings 直接塞进原生 `extra`。
+原生 May 配置使用上述结构；标准 Xray 分享 URI 的下载信息位于 `extra.downloadSettings`。Manager 负责两者转换，不能把 Xray streamSettings 直接塞进原生 `extra`。
 
 ## 固定高级字段清单
 
@@ -149,7 +149,7 @@ XMux 字段为 `maxConcurrency`、`maxConnections`、`cMaxReuseTimes`、`hMaxReq
 
 自 1.14.4-may.1 源码起，还接入核心的引用感知闲置策略：未引用出站不继续保留已闲置的连接，活动流仍可完成；被引用出站沿用池复用和空闲超时。URLTest 预热可保留会话供随后的测量使用，网络重置保留当前策略。HTTP/2／HTTP/3 物理复用会话不继承单条业务流的外部中断归属。
 
-可能分配的单项上传／填充范围受 16 MiB 上限约束；不是把配置值作为预分配大小。大型响应头预算按已验证填充范围计算，不取消整体大小限制。Mihomo 特有的 `session-table`、`session-length` 不是本固定 Xray 字段集；Deploy 可保留它们用于 Mihomo，但不会有损转换为 May 配置。
+可能分配的单项上传／填充范围受 16 MiB 上限约束；不是把配置值作为预分配大小。大型响应头预算按已验证填充范围计算，不取消整体大小限制。Mihomo 特有的 `session-table`、`session-length` 不是本固定 Xray 字段集；Manager 可保留它们用于 Mihomo，但不会有损转换为 May 配置。
 
 ## Route、重载和资源
 
@@ -159,7 +159,7 @@ Route 保留原生出站、独立下载设置、地区组及业务组关系；�
 
 没有修改 Dashboard gitlink、捕获规则、安装身份、系统代理保持机制或现有节点参数，没有增加第二常驻核心。使用此功能需要随后按正常发行流程交付的配套完整桌面包。
 
-资源优化限于本轮上传路径，全部使用后台命令行。packet-up 分片缓冲按需倍增，并以已校验的单次 POST 大小封顶；不按最大值预分配，也不把确认后的大缓冲保留在全局池。四次交换顺序的对比中，1／8 MiB 上传的累计分配量分别下降约 62%／55%，构造耗时下降约 66%／54%；4 KiB 请求基本不变。此项是构造路径微基准，不能推断整应用常驻内存或真实 WAN 吞吐的同等改善。方法、数据与限制见 Deploy [第二十轮记录](https://github.com/mxh110708/may-vps-deploy/blob/main/docs/XHTTP-ROUND-20-2026-10-29.zh-CN.md)。
+资源优化限于本轮上传路径，全部使用后台命令行。packet-up 分片缓冲按需倍增，并以已校验的单次 POST 大小封顶；不按最大值预分配，也不把确认后的大缓冲保留在全局池。四次交换顺序的对比中，1／8 MiB 上传的累计分配量分别下降约 62%／55%，构造耗时下降约 66%／54%；4 KiB 请求基本不变。此项是构造路径微基准，不能推断整应用常驻内存或真实 WAN 吞吐的同等改善。方法、数据与限制见 Manager [第二十轮记录](https://github.com/mxh110708/may-vps-manager/blob/main/docs/XHTTP-ROUND-20-2026-10-29.zh-CN.md)。
 
 先前显示测试窗口的四场景对照已中止并作废，900 秒观测未执行；两者不计入本轮验收。未来界面验证使用已有后台测试接口，不显示测试窗口。
 
